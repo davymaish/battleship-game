@@ -1,6 +1,7 @@
 import type { Coordinate } from "@battleship/game-core";
 import type { GameSession } from "./game-controller";
-import { cellAriaLabel, cellDataState } from "./ui-accessibility";
+import { boardShotStates, coordinateKey } from "./board-shot-state";
+import { cellAriaLabel, cellDataState, shotMarker } from "./ui-accessibility";
 import { moveCoordinate } from "./keyboard-controls";
 
 export function renderBoard(
@@ -13,6 +14,7 @@ export function renderBoard(
   board.setAttribute("aria-label", "Battleship board");
   board.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight");
   board.title = "Use arrow keys to move between cells, then press Enter to fire.";
+  const shotStates = boardShotStates(session);
 
   for (let row = 0; row < session.game.config.boardSize; row += 1) {
     for (let column = 0; column < session.game.config.boardSize; column += 1) {
@@ -20,17 +22,25 @@ export function renderBoard(
       const button = document.createElement("button");
       button.type = "button";
       button.className = "cell";
-      const selected = session.game.shots.has(`${row}:${column}`);
+      const shotState = shotStates.get(coordinateKey(coordinate)) ?? null;
+      const selected = shotState !== null;
       const terminal = session.game.phase === "won" || session.game.phase === "lost";
       button.setAttribute("role", "gridcell");
       button.setAttribute("aria-rowindex", String(row + 1));
       button.setAttribute("aria-colindex", String(column + 1));
-      button.setAttribute("aria-label", cellAriaLabel(row, column, selected));
+      button.setAttribute("aria-label", cellAriaLabel(row, column, shotState));
       button.setAttribute("aria-pressed", String(selected));
-      button.dataset.state = cellDataState(selected, terminal);
+      button.dataset.state = cellDataState(shotState, terminal);
       button.dataset.row = String(row);
       button.dataset.column = String(column);
-      button.textContent = selected ? "•" : "";
+      const marker = shotMarker(shotState);
+      if (marker) {
+        const markerElement = document.createElement("span");
+        markerElement.className = "cell-marker";
+        markerElement.setAttribute("aria-hidden", "true");
+        markerElement.textContent = marker;
+        button.appendChild(markerElement);
+      }
       button.disabled = terminal || selected;
       button.addEventListener("click", () => onFire(coordinate));
       button.addEventListener("keydown", (event) => {
