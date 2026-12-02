@@ -1,6 +1,6 @@
 # Battleship
 
-A modern, accessible Battleship game built as a TypeScript monorepo. The application provides deterministic games, daily challenge replay codes, persistent sessions, multiple difficulty levels, and a responsive browser interface.
+A modern, accessible Battleship game built as a TypeScript monorepo. V2.1 provides deterministic games, daily challenge replay codes and history, persistent sessions with export/import, achievements, personal bests, win streaks, result sharing, multiple difficulty levels, keyboard controls, and a responsive browser interface.
 
 ![Battleship V2 gameplay](screenshots/v2-gameplay.png)
 
