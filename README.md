@@ -60,6 +60,16 @@ New gameplay features should be implemented in `apps/web` and the V2 workspace p
 | `pnpm verify:v1` | Run the preserved regression suite |
 | `pnpm release:verify` | Run all release checks |
 
+## GitHub Pages deployment
+
+The V2.1 application is deployable as a static GitHub Pages site. The `Deploy V2 to GitHub Pages` workflow builds the web app with the repository base path and publishes `apps/web/dist` whenever `main` changes. Enable **Settings → Pages → Source → GitHub Actions** in the repository, then the site will be available at:
+
+```text
+https://davymaish.github.io/battleship-game/
+```
+
+Local development and ordinary production builds continue to use the root path. The Pages workflow sets `VITE_BASE_PATH=/battleship-game/` only for the hosted bundle.
+
 ## Continuous integration
 
 GitHub Actions runs `pnpm release:verify` for pushes to `main` and pull requests targeting `main`. The workflow installs the locked dependency graph, checks all TypeScript packages, runs the V2 tests and production build, and verifies the preserved regression suite.
