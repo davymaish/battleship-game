@@ -11,7 +11,10 @@ describe("board shot states", () => {
     expect(shipCell).toBeDefined();
     if (!shipCell) throw new Error("Expected a deterministic ship cell.");
 
-    const session = fireAt(fireAt(initial, shipCell), shipCell);
+    const hitSession = fireAt(initial, shipCell);
+    expect(boardShotStates(hitSession).get(coordinateKey(shipCell))).toBe("hit");
+
+    const session = fireAt(hitSession, shipCell);
     const states = boardShotStates(session);
 
     expect(states.get(coordinateKey(shipCell))).toBe("repeat");
