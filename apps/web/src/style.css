@@ -387,6 +387,7 @@ main {
 
   .board {
     gap: 0.45rem;
+    padding: 1.25rem;
   }
 
   .results-list li,
@@ -423,6 +424,8 @@ main {
 
   .board {
     gap: 0.2rem;
+    padding: 0.6rem;
+    border-radius: 0.6rem;
   }
 
   .cell {
