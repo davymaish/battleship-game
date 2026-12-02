@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.0 — 2026-11-26
+## 2.1.0 — 2026-12-02
 
 V2.1 extends the released TypeScript monorepo with lean, player-facing improvements while preserving the V1.0.0 line and the V2.0.0 release tag.
 
