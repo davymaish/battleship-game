@@ -291,6 +291,19 @@ main {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .board::before {
+    animation: none;
+    opacity: 0.18;
+  }
+}
+
+@media (forced-colors: active) {
+  .board::before {
+    display: none;
+  }
+}
+
 .board::after {
   position: absolute;
   inset: 8%;
