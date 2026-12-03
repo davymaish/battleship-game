@@ -168,6 +168,18 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
+.ship-silhouette {
+  display: block;
+  fill: var(--console-border-bright);
+  filter: drop-shadow(0 0 0.25rem var(--console-glow));
+  opacity: 0.9;
+}
+
+.ship-silhouette path {
+  stroke: var(--console-border-bright);
+  stroke-width: 1;
+}
+
 .board-legend {
   background: var(--console-surface-raised);
 }
