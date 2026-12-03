@@ -28,6 +28,7 @@ import { renderSessionSummaryPanel } from "./session-summary-panel";
 import { calculateSessionStatistics } from "./session-statistics";
 import { extractShotHistory } from "./shot-history";
 import { renderLastShotStatusPanel } from "./last-shot-status-panel";
+import { renderBoardInstructions } from "./board-instructions";
 import "./style.css";
 
 const appElement = document.querySelector<HTMLDivElement>("#app");
@@ -101,6 +102,7 @@ function render(): void {
   app.appendChild(renderSessionSummaryPanel(calculateSessionStatistics(session)));
   app.appendChild(renderLastShotStatusPanel(extractShotHistory(session)));
   app.appendChild(renderBoardLegend());
+  app.appendChild(renderBoardInstructions());
   app.appendChild(renderBoard(session, (coordinate) => {
     interactions.fire(coordinate);
   }));
