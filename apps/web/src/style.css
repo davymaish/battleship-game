@@ -1,7 +1,19 @@
 :root {
-  color: #172033;
+  color: var(--console-text);
   font-family: system-ui, sans-serif;
-  background: #f4f7fb;
+  background: var(--console-background);
+  --console-background: #020807;
+  --console-surface: #071512;
+  --console-surface-raised: #0b2119;
+  --console-border: #1d6248;
+  --console-border-bright: #55f29b;
+  --console-text: #d8ffe5;
+  --console-muted: #8ccfa5;
+  --console-glow: rgba(85, 242, 155, 0.28);
+  --console-alert: #ffcf66;
+  --console-hit: #ff8c69;
+  --console-miss: #65d9ff;
+  --console-sunk: #ff6b9a;
   --board-cell-available: #ffffff;
   --board-cell-available-text: #1359a8;
   --board-cell-border: #aebbd1;
