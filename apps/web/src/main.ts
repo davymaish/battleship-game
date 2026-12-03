@@ -23,6 +23,9 @@ import { exportSession, importSession } from "./session-transfer";
 import { renderSessionTransferPanel } from "./session-transfer-panel";
 import { collectChallengeHistory } from "./challenge-history";
 import { renderChallengeHistoryPanel } from "./challenge-history-panel";
+import { renderBoardLegend } from "./board-legend";
+import { renderSessionSummaryPanel } from "./session-summary-panel";
+import { calculateSessionStatistics } from "./session-statistics";
 import "./style.css";
 
 const appElement = document.querySelector<HTMLDivElement>("#app");
@@ -93,6 +96,8 @@ function render(): void {
   const unlockedIds = new Set(unlockedAchievements(resultsArchive.results).map((achievement) => achievement.id));
   app.appendChild(renderAchievementsPanel(achievementDefinitions(), unlockedIds));
 
+  app.appendChild(renderSessionSummaryPanel(calculateSessionStatistics(session)));
+  app.appendChild(renderBoardLegend());
   app.appendChild(renderBoard(session, (coordinate) => {
     interactions.fire(coordinate);
   }));
