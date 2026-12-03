@@ -350,12 +350,25 @@ main {
   .cell[data-state="blocked"],
   .cell[data-state="terminal"] {
     border: 2px solid ButtonText;
+    background-image: none;
+    color: ButtonText;
     forced-color-adjust: none;
   }
 
   .cell[data-state="hit"] .cell-marker,
-  .cell[data-state="sunk"] .cell-marker {
+  .cell[data-state="sunk"] .cell-marker,
+  .cell[data-state="miss"] .cell-marker {
     text-decoration: underline;
+  }
+
+  .cell[data-state="repeat"],
+  .cell[data-state="blocked"],
+  .cell[data-state="terminal"] {
+    border-style: dashed;
+  }
+
+  .cell:disabled {
+    opacity: 1;
   }
 }
 
