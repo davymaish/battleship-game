@@ -94,6 +94,7 @@ main {
 }
 
 .session-summary-panel,
+.last-shot-panel,
 .board-legend {
   margin: 1rem 0;
   padding: 0.85rem 1rem;
@@ -106,7 +107,13 @@ main {
   border-left: 0.3rem solid #1359a8;
 }
 
+.last-shot-panel {
+  border-left: 0.3rem solid #0f766e;
+  background: #f0fdfa;
+}
+
 .session-summary-panel h2,
+.last-shot-panel h2,
 .board-legend h2 {
   margin: 0;
   font-size: 1rem;
@@ -115,6 +122,13 @@ main {
 .session-summary-panel p {
   margin: 0.45rem 0 0;
   color: #334155;
+  font-variant-numeric: tabular-nums;
+}
+
+.last-shot-panel p {
+  margin: 0.45rem 0 0;
+  color: #134e4a;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
@@ -498,6 +512,7 @@ main {
 
   .challenge-panel,
   .session-summary-panel,
+  .last-shot-panel,
   .board-legend,
   .results-panel,
   .personal-bests-panel,
