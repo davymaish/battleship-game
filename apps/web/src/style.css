@@ -46,9 +46,10 @@ main {
 .challenge-panel {
   margin: 1rem 0 1.5rem;
   padding: 1rem;
-  border: 1px solid #c8d5e8;
+  border: 1px solid var(--console-border);
   border-radius: 0.6rem;
-  background: #eaf2fc;
+  background: var(--console-surface);
+  color: var(--console-text);
 }
 
 .challenge-panel h2 {
@@ -111,9 +112,10 @@ main {
 .board-legend {
   margin: 1rem 0;
   padding: 0.85rem 1rem;
-  border: 1px solid #c8d5e8;
+  border: 1px solid var(--console-border);
   border-radius: 0.6rem;
-  background: #ffffff;
+  background: var(--console-surface);
+  color: var(--console-text);
 }
 
 .session-summary-panel {
@@ -122,12 +124,12 @@ main {
 
 .last-shot-panel {
   border-left: 0.3rem solid #0f766e;
-  background: #f0fdfa;
+  background: var(--console-surface-raised);
 }
 
 .fleet-progress-panel {
   border-left: 0.3rem solid #7c3aed;
-  background: #faf5ff;
+  background: var(--console-surface-raised);
 }
 
 .session-summary-panel h2,
@@ -140,13 +142,13 @@ main {
 
 .session-summary-panel p {
   margin: 0.45rem 0 0;
-  color: #334155;
+  color: var(--console-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .last-shot-panel p {
   margin: 0.45rem 0 0;
-  color: #134e4a;
+  color: var(--console-miss);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -161,13 +163,13 @@ main {
 
 .fleet-progress-panel p {
   margin: 0.45rem 0 0;
-  color: #4c1d95;
+  color: var(--console-alert);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .board-legend {
-  background: #f8fbff;
+  background: var(--console-surface-raised);
 }
 
 .board-legend-list {
@@ -183,7 +185,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: #334155;
+  color: var(--console-muted);
   font-size: 0.9rem;
   font-weight: 600;
 }
