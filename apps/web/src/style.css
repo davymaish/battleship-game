@@ -95,6 +95,7 @@ main {
 
 .session-summary-panel,
 .last-shot-panel,
+.fleet-progress-panel,
 .board-legend {
   margin: 1rem 0;
   padding: 0.85rem 1rem;
@@ -112,8 +113,14 @@ main {
   background: #f0fdfa;
 }
 
+.fleet-progress-panel {
+  border-left: 0.3rem solid #7c3aed;
+  background: #faf5ff;
+}
+
 .session-summary-panel h2,
 .last-shot-panel h2,
+.fleet-progress-panel h2,
 .board-legend h2 {
   margin: 0;
   font-size: 1rem;
@@ -128,6 +135,21 @@ main {
 .last-shot-panel p {
   margin: 0.45rem 0 0;
   color: #134e4a;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fleet-progress-panel progress {
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  margin-top: 0.65rem;
+  accent-color: #7c3aed;
+}
+
+.fleet-progress-panel p {
+  margin: 0.45rem 0 0;
+  color: #4c1d95;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -532,6 +554,7 @@ main {
   .challenge-panel,
   .session-summary-panel,
   .last-shot-panel,
+  .fleet-progress-panel,
   .board-legend,
   .results-panel,
   .personal-bests-panel,

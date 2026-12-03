@@ -26,6 +26,7 @@ import { renderChallengeHistoryPanel } from "./challenge-history-panel";
 import { renderBoardLegend } from "./board-legend";
 import { renderSessionSummaryPanel } from "./session-summary-panel";
 import { calculateSessionStatistics } from "./session-statistics";
+import { renderFleetProgressPanel } from "./fleet-progress-panel";
 import { extractShotHistory } from "./shot-history";
 import { renderLastShotStatusPanel } from "./last-shot-status-panel";
 import { renderBoardInstructions } from "./board-instructions";
@@ -99,7 +100,9 @@ function render(): void {
   const unlockedIds = new Set(unlockedAchievements(resultsArchive.results).map((achievement) => achievement.id));
   app.appendChild(renderAchievementsPanel(achievementDefinitions(), unlockedIds));
 
-  app.appendChild(renderSessionSummaryPanel(calculateSessionStatistics(session)));
+  const statistics = calculateSessionStatistics(session);
+  app.appendChild(renderSessionSummaryPanel(statistics));
+  app.appendChild(renderFleetProgressPanel(statistics));
   app.appendChild(renderLastShotStatusPanel(extractShotHistory(session)));
   app.appendChild(renderBoardLegend());
   app.appendChild(renderBoardInstructions());
