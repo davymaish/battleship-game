@@ -278,9 +278,17 @@ main {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(135deg, transparent 0 46%, rgba(117, 220, 202, 0.12) 49%, transparent 52% 100%);
+  background: conic-gradient(from -45deg at 50% 50%, transparent 0 305deg, rgba(117, 220, 202, 0.03) 320deg, rgba(117, 220, 202, 0.24) 344deg, transparent 360deg);
   content: "";
   pointer-events: none;
+  transform-origin: center;
+  animation: radar-sweep 7s linear infinite;
+}
+
+@keyframes radar-sweep {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .board::after {
