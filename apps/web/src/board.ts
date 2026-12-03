@@ -1,5 +1,6 @@
 import type { Coordinate } from "@battleship/game-core";
 import type { GameSession } from "./game-controller";
+import { columnLabel, rowLabel } from "./board-coordinates";
 import { boardShotStates, coordinateKey } from "./board-shot-state";
 import { cellAriaLabel, cellDataState, shotMarker } from "./ui-accessibility";
 import { moveCoordinate } from "./keyboard-controls";
@@ -15,9 +16,23 @@ export function renderBoard(
   board.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight");
   board.title = "Use arrow keys to move between cells, then press Enter to fire.";
   const shotStates = boardShotStates(session);
+  const boardSize = session.game.config.boardSize;
+  const addLabel = (className: string, text: string): void => {
+    const label = document.createElement("span");
+    label.className = className;
+    label.setAttribute("aria-hidden", "true");
+    label.textContent = text;
+    board.appendChild(label);
+  };
 
-  for (let row = 0; row < session.game.config.boardSize; row += 1) {
-    for (let column = 0; column < session.game.config.boardSize; column += 1) {
+  addLabel("board-coordinate board-coordinate-corner", "");
+  for (let column = 0; column < boardSize; column += 1) {
+    addLabel("board-coordinate board-column-label", columnLabel(column));
+  }
+
+  for (let row = 0; row < boardSize; row += 1) {
+    addLabel("board-coordinate board-row-label", rowLabel(row));
+    for (let column = 0; column < boardSize; column += 1) {
       const coordinate: Coordinate = { row, column };
       const button = document.createElement("button");
       button.type = "button";
