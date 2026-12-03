@@ -101,7 +101,7 @@ main {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(7, minmax(2.5rem, 1fr));
+  grid-template-columns: minmax(1.1rem, auto) repeat(7, minmax(2.5rem, 1fr));
   gap: 0.35rem;
   overflow: hidden;
   padding: 1rem;
@@ -114,6 +114,26 @@ main {
     linear-gradient(90deg, var(--board-surface-grid) 1px, transparent 1px);
   background-size: 100% 100%, 14.2857% 14.2857%, 14.2857% 14.2857%;
   box-shadow: 0 0.8rem 2rem rgba(8, 24, 39, 0.2);
+}
+
+.board-coordinate {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  color: #a7f3d0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.board-coordinate-corner {
+  opacity: 0.5;
+}
+
+.board-row-label {
+  justify-self: stretch;
 }
 
 .board::before {
@@ -426,6 +446,10 @@ main {
     gap: 0.2rem;
     padding: 0.6rem;
     border-radius: 0.6rem;
+  }
+
+  .board-coordinate {
+    font-size: 0.65rem;
   }
 
   .cell {
