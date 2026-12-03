@@ -279,27 +279,37 @@ main {
 .cell[data-state="hit"] {
   background: var(--board-cell-hit);
   color: var(--board-cell-hit-text);
+  border: 2px solid var(--board-cell-hit-text);
+  background-image: repeating-linear-gradient(135deg, transparent 0 0.45rem, rgba(165, 42, 22, 0.12) 0.45rem 0.55rem);
 }
 
 .cell[data-state="miss"] {
   background: var(--board-cell-miss);
   color: var(--board-cell-miss-text);
+  border: 2px solid var(--board-cell-miss-text);
+  background-image: radial-gradient(var(--board-cell-miss-text) 0.08rem, transparent 0.1rem);
+  background-size: 0.55rem 0.55rem;
 }
 
 .cell[data-state="sunk"] {
   background: var(--board-cell-sunk);
   color: var(--board-cell-sunk-text);
+  border: 2px solid var(--board-cell-sunk-text);
+  background-image: repeating-linear-gradient(45deg, transparent 0 0.35rem, rgba(159, 18, 57, 0.14) 0.35rem 0.48rem), repeating-linear-gradient(-45deg, transparent 0 0.35rem, rgba(159, 18, 57, 0.14) 0.35rem 0.48rem);
 }
 
 .cell[data-state="repeat"] {
   background: var(--board-cell-repeat);
   color: var(--board-cell-repeat-text);
+  border: 2px solid var(--board-cell-repeat-text);
+  border-style: dashed;
 }
 
 .cell[data-state="blocked"],
 .cell[data-state="terminal"] {
   background: var(--board-cell-blocked);
   color: var(--board-cell-blocked-text);
+  border: 2px dashed var(--board-cell-blocked-text);
 }
 
 .cell-marker {
