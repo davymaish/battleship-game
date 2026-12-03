@@ -4,6 +4,7 @@ import { columnLabel, rowLabel } from "./board-coordinates";
 import { boardShotStates, coordinateKey } from "./board-shot-state";
 import { cellAriaLabel, cellDataState, shotMarker } from "./ui-accessibility";
 import { moveCoordinate } from "./keyboard-controls";
+import { BOARD_INSTRUCTIONS_ID } from "./board-instructions";
 
 export function renderBoard(
   session: GameSession,
@@ -13,6 +14,7 @@ export function renderBoard(
   board.className = "board";
   board.setAttribute("role", "grid");
   board.setAttribute("aria-label", "Battleship board");
+  board.setAttribute("aria-describedby", BOARD_INSTRUCTIONS_ID);
   board.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight");
   board.title = "Use arrow keys to move between cells, then press Enter to fire.";
   const shotStates = boardShotStates(session);
