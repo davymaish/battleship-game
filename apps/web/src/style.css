@@ -1,6 +1,6 @@
 :root {
   color: var(--console-text);
-  font-family: system-ui, sans-serif;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   background: var(--console-background);
   --console-background: #020807;
   --console-surface: #071512;
@@ -239,7 +239,7 @@ main {
   gap: 0.35rem;
   overflow: hidden;
   padding: 1rem;
-  border: 1px solid var(--board-surface-border);
+  border: 1px solid var(--console-border-bright);
   border-radius: 0.8rem;
   background-color: var(--board-surface);
   background-image:
@@ -247,7 +247,7 @@ main {
     linear-gradient(var(--board-surface-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--board-surface-grid) 1px, transparent 1px);
   background-size: 100% 100%, 14.2857% 14.2857%, 14.2857% 14.2857%;
-  box-shadow: 0 0.8rem 2rem rgba(8, 24, 39, 0.2);
+  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.45), 0 0 1.25rem var(--console-glow);
 }
 
 .board-coordinate {
@@ -255,7 +255,7 @@ main {
   z-index: 1;
   display: grid;
   place-items: center;
-  color: #a7f3d0;
+  color: var(--console-border-bright);
   font-size: 0.75rem;
   font-weight: 800;
   line-height: 1;
@@ -342,8 +342,8 @@ main {
 }
 
 .board:focus-within {
-  border-color: #75dccb;
-  box-shadow: 0 0.8rem 2rem rgba(8, 24, 39, 0.2), 0 0 0 3px rgba(117, 220, 203, 0.24);
+  border-color: var(--console-border-bright);
+  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.45), 0 0 0 3px var(--console-glow);
 }
 
 .cell:focus-visible {
