@@ -235,6 +235,8 @@ main {
   position: relative;
   isolation: isolate;
   display: grid;
+  width: 100%;
+  box-sizing: border-box;
   grid-template-columns: minmax(1.1rem, auto) repeat(7, minmax(2.5rem, 1fr));
   gap: 0.35rem;
   overflow: hidden;
@@ -244,9 +246,11 @@ main {
   background-color: var(--board-surface);
   background-image:
     radial-gradient(circle at center, transparent 0 15%, var(--board-surface-ring) 15.2% 15.6%, transparent 15.8% 30%, var(--board-surface-ring) 30.2% 30.6%, transparent 30.8% 45%, var(--board-surface-ring) 45.2% 45.6%, transparent 45.8%),
+    linear-gradient(90deg, transparent 49.85%, rgba(117, 220, 202, 0.25) 50%, transparent 50.15%),
+    linear-gradient(0deg, transparent 49.85%, rgba(117, 220, 202, 0.25) 50%, transparent 50.15%),
     linear-gradient(var(--board-surface-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--board-surface-grid) 1px, transparent 1px);
-  background-size: 100% 100%, 14.2857% 14.2857%, 14.2857% 14.2857%;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 14.2857% 14.2857%, 14.2857% 14.2857%;
   box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.45), 0 0 1.25rem var(--console-glow);
 }
 
@@ -278,6 +282,18 @@ main {
   content: "";
   pointer-events: none;
 }
+
+.board::after {
+  position: absolute;
+  inset: 8%;
+  z-index: -1;
+  border: 1px solid rgba(117, 220, 202, 0.2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1rem rgba(117, 220, 202, 0.04), 0 0 0 2rem rgba(117, 220, 202, 0.035);
+  content: "";
+  pointer-events: none;
+}
+
 .cell {
   position: relative;
   z-index: 1;
@@ -617,6 +633,11 @@ main {
     gap: 0.2rem;
     padding: 0.6rem;
     border-radius: 0.6rem;
+  }
+
+  .board::after {
+    inset: 10%;
+    box-shadow: 0 0 0 0.75rem rgba(117, 220, 202, 0.035), 0 0 0 1.5rem rgba(117, 220, 202, 0.025);
   }
 
   .board-coordinate {
