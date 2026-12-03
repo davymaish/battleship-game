@@ -26,6 +26,8 @@ import { renderChallengeHistoryPanel } from "./challenge-history-panel";
 import { renderBoardLegend } from "./board-legend";
 import { renderSessionSummaryPanel } from "./session-summary-panel";
 import { calculateSessionStatistics } from "./session-statistics";
+import { extractShotHistory } from "./shot-history";
+import { renderLastShotStatusPanel } from "./last-shot-status-panel";
 import "./style.css";
 
 const appElement = document.querySelector<HTMLDivElement>("#app");
@@ -97,6 +99,7 @@ function render(): void {
   app.appendChild(renderAchievementsPanel(achievementDefinitions(), unlockedIds));
 
   app.appendChild(renderSessionSummaryPanel(calculateSessionStatistics(session)));
+  app.appendChild(renderLastShotStatusPanel(extractShotHistory(session)));
   app.appendChild(renderBoardLegend());
   app.appendChild(renderBoard(session, (coordinate) => {
     interactions.fire(coordinate);
