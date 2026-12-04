@@ -107,7 +107,12 @@ function render(): void {
   consoleFrame.setAttribute("aria-labelledby", "radar-console-heading");
   const consoleHeading = document.createElement("h2");
   consoleHeading.id = "radar-console-heading";
-  consoleHeading.textContent = "Tactical display";
+  const consoleTitle = document.createElement("span");
+  consoleTitle.textContent = "Tactical display";
+  const consoleMode = document.createElement("span");
+  consoleMode.className = "radar-console-mode";
+  consoleMode.textContent = "Targeting grid";
+  consoleHeading.append(consoleTitle, consoleMode);
   consoleFrame.appendChild(consoleHeading);
   consoleFrame.appendChild(renderSessionSummaryPanel(statistics));
   consoleFrame.appendChild(renderTacticalStatusPanel(statistics));
