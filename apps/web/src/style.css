@@ -107,6 +107,14 @@ main {
   .fleet-ship-cards li {
     color: var(--console-text);
   }
+
+  .cell:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
 }
 
 .challenge-panel {
