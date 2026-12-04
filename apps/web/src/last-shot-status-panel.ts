@@ -26,6 +26,7 @@ export function renderLastShotStatusPanel(history: readonly ShotHistoryEntry[]):
   section.className = "last-shot-panel";
   section.setAttribute("aria-labelledby", "last-shot-heading");
   section.setAttribute("aria-live", "polite");
+  section.dataset.contact = history.at(-1)?.outcome ?? "none";
 
   const heading = document.createElement("h2");
   heading.id = "last-shot-heading";
