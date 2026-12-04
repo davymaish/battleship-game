@@ -352,6 +352,10 @@ main {
     animation: none;
   }
 
+  .cell[data-state="miss"] {
+    animation: none;
+  }
+
   .cell[data-state="sunk"],
   .fleet-ship-cards li[data-state="sunk"] {
     animation: none;
@@ -364,6 +368,10 @@ main {
   }
 
   .cell[data-state="hit"] {
+    animation: none;
+  }
+
+  .cell[data-state="miss"] {
     animation: none;
   }
 
