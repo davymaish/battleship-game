@@ -102,7 +102,7 @@ function render(): void {
 
   const statistics = calculateSessionStatistics(session);
   app.appendChild(renderSessionSummaryPanel(statistics));
-  app.appendChild(renderFleetProgressPanel(statistics));
+  app.appendChild(renderFleetProgressPanel(session, statistics));
   app.appendChild(renderLastShotStatusPanel(extractShotHistory(session)));
   app.appendChild(renderBoardLegend());
   app.appendChild(renderBoardInstructions());

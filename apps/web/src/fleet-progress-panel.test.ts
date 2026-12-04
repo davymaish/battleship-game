@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { formatFleetProgress } from "./fleet-progress-panel";
+import { createSession, fireAt } from "./game-controller";
+import { fleetShipCards, formatFleetProgress } from "./fleet-progress-panel";
 
 const statistics = {
   totalShots: 5,
@@ -23,5 +24,20 @@ describe("fleet progress formatting", () => {
     expect(formatFleetProgress({ ...statistics, shipsSunk: 3, shipsRemaining: 0, phase: "won" })).toBe(
       "3/3 ships sunk · 0 remaining",
     );
+  });
+
+  it("maps real fleet cards to remaining, damaged, and sunk states", () => {
+    const initial = createSession(new Date("2026-11-23T07:00:00Z"));
+    const firstShip = initial.game.ships[0];
+    expect(firstShip).toBeDefined();
+    if (!firstShip) throw new Error("Expected a deterministic ship.");
+
+    const damaged = fleetShipCards(fireAt(initial, firstShip.cells[0]!));
+    expect(damaged[0]?.state).toBe("damaged");
+
+    let sunkSession = initial;
+    for (const cell of firstShip.cells) sunkSession = fireAt(sunkSession, cell);
+    expect(fleetShipCards(sunkSession)[0]?.state).toBe("sunk");
+    expect(fleetShipCards(initial)[1]?.state).toBe("remaining");
   });
 });
