@@ -922,6 +922,15 @@ main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .board-instructions {
+    font-size: 0.8rem;
+  }
+
+  .board-legend-list {
+    gap: 0.45rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
   .board::after {
     inset: 10%;
     box-shadow: 0 0 0 0.75rem rgba(117, 220, 202, 0.035), 0 0 0 1.5rem rgba(117, 220, 202, 0.025);
