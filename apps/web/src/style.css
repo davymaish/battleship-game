@@ -168,6 +168,44 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
+.fleet-ship-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.45rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fleet-ship-cards li {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  min-height: 3.2rem;
+  padding: 0.4rem;
+  border: 1px solid var(--console-border);
+  border-radius: 0.35rem;
+  color: var(--console-muted);
+  font-size: 0.68rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.fleet-ship-cards li[data-state="damaged"] {
+  border-color: var(--console-alert);
+  color: var(--console-alert);
+}
+
+.fleet-ship-cards li[data-state="sunk"] {
+  border-color: var(--console-sunk);
+  color: var(--console-sunk);
+}
+
+.fleet-ship-cards li[data-state="sunk"] .ship-silhouette {
+  fill: var(--console-sunk);
+  filter: drop-shadow(0 0 0.35rem rgba(255, 107, 154, 0.5));
+}
+
 .ship-silhouette {
   display: block;
   fill: var(--console-border-bright);
