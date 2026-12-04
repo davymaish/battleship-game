@@ -348,6 +348,10 @@ main {
     opacity: 0.18;
   }
 
+  .cell[data-state="hit"] {
+    animation: none;
+  }
+
   .cell[data-state="sunk"],
   .fleet-ship-cards li[data-state="sunk"] {
     animation: none;
@@ -357,6 +361,10 @@ main {
 @media (forced-colors: active) {
   .board::before {
     display: none;
+  }
+
+  .cell[data-state="hit"] {
+    animation: none;
   }
 
   .cell[data-state="sunk"],
