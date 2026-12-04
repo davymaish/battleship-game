@@ -123,8 +123,36 @@ main {
 }
 
 .last-shot-panel {
+  position: relative;
   border-left: 0.3rem solid #0f766e;
   background: var(--console-surface-raised);
+}
+
+.last-shot-panel::before {
+  float: right;
+  color: var(--console-muted);
+  content: "NO CONTACT";
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.last-shot-panel[data-contact="hit"]::before,
+.last-shot-panel[data-contact="sunk"]::before {
+  color: var(--console-hit);
+  content: "CONTACT CONFIRMED";
+  text-shadow: 0 0 0.5rem var(--console-hit);
+}
+
+.last-shot-panel[data-contact="miss"]::before {
+  color: var(--console-miss);
+  content: "NO CONTACT";
+}
+
+.last-shot-panel[data-contact="repeat"]::before,
+.last-shot-panel[data-contact="blocked"]::before {
+  color: var(--console-alert);
+  content: "STATUS HOLD";
 }
 
 .fleet-progress-panel {
