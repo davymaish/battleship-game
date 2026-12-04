@@ -44,6 +44,9 @@ main {
 }
 
 .radar-console-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   margin-top: 1.5rem;
   padding: 1rem;
   border: 1px solid var(--console-border-bright);
@@ -52,12 +55,41 @@ main {
   box-shadow: 0 0 1.5rem var(--console-glow);
 }
 
+.radar-console-frame::before,
+.radar-console-frame::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+.radar-console-frame::before {
+  background: repeating-linear-gradient(0deg, transparent 0 0.2rem, rgba(85, 242, 155, 0.035) 0.2rem 0.24rem);
+  mix-blend-mode: screen;
+}
+
+.radar-console-frame::after {
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.38) 100%);
+}
+
 .radar-console-frame > h2 {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
   margin: 0 0 0.75rem;
   color: var(--console-border-bright);
   font-size: 0.85rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+.radar-console-mode {
+  color: var(--console-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
 }
 
 .challenge-panel {
@@ -408,6 +440,11 @@ main {
 }
 
 @media (forced-colors: active) {
+  .radar-console-frame::before,
+  .radar-console-frame::after {
+    display: none;
+  }
+
   .board::before {
     display: none;
   }
