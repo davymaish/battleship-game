@@ -393,6 +393,19 @@ main {
   color: var(--board-cell-hit-text);
   border: 2px solid var(--board-cell-hit-text);
   background-image: repeating-linear-gradient(135deg, transparent 0 0.45rem, rgba(165, 42, 22, 0.12) 0.45rem 0.55rem);
+  animation: hit-impact 0.8s ease-out 1;
+}
+
+@keyframes hit-impact {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 140, 105, 0.9);
+  }
+  55% {
+    box-shadow: 0 0 0 0.4rem rgba(255, 140, 105, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 140, 105, 0);
+  }
 }
 
 .cell[data-state="miss"] {
