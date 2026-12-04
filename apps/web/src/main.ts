@@ -102,15 +102,23 @@ function render(): void {
   app.appendChild(renderAchievementsPanel(achievementDefinitions(), unlockedIds));
 
   const statistics = calculateSessionStatistics(session);
-  app.appendChild(renderSessionSummaryPanel(statistics));
-  app.appendChild(renderTacticalStatusPanel(statistics));
-  app.appendChild(renderFleetProgressPanel(session, statistics));
-  app.appendChild(renderLastShotStatusPanel(extractShotHistory(session)));
-  app.appendChild(renderBoardLegend());
-  app.appendChild(renderBoardInstructions());
-  app.appendChild(renderBoard(session, (coordinate) => {
+  const consoleFrame = document.createElement("section");
+  consoleFrame.className = "radar-console-frame";
+  consoleFrame.setAttribute("aria-labelledby", "radar-console-heading");
+  const consoleHeading = document.createElement("h2");
+  consoleHeading.id = "radar-console-heading";
+  consoleHeading.textContent = "Tactical display";
+  consoleFrame.appendChild(consoleHeading);
+  consoleFrame.appendChild(renderSessionSummaryPanel(statistics));
+  consoleFrame.appendChild(renderTacticalStatusPanel(statistics));
+  consoleFrame.appendChild(renderFleetProgressPanel(session, statistics));
+  consoleFrame.appendChild(renderLastShotStatusPanel(extractShotHistory(session)));
+  consoleFrame.appendChild(renderBoardLegend());
+  consoleFrame.appendChild(renderBoardInstructions());
+  consoleFrame.appendChild(renderBoard(session, (coordinate) => {
     interactions.fire(coordinate);
   }));
+  app.appendChild(consoleFrame);
 }
 
 persistSession();
