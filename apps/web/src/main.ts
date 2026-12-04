@@ -30,6 +30,7 @@ import { renderFleetProgressPanel } from "./fleet-progress-panel";
 import { extractShotHistory } from "./shot-history";
 import { renderLastShotStatusPanel } from "./last-shot-status-panel";
 import { renderBoardInstructions } from "./board-instructions";
+import { renderTacticalStatusPanel } from "./tactical-status-panel";
 import "./style.css";
 
 const appElement = document.querySelector<HTMLDivElement>("#app");
@@ -102,6 +103,7 @@ function render(): void {
 
   const statistics = calculateSessionStatistics(session);
   app.appendChild(renderSessionSummaryPanel(statistics));
+  app.appendChild(renderTacticalStatusPanel(statistics));
   app.appendChild(renderFleetProgressPanel(session, statistics));
   app.appendChild(renderLastShotStatusPanel(extractShotHistory(session)));
   app.appendChild(renderBoardLegend());
