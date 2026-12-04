@@ -92,6 +92,31 @@ main {
   letter-spacing: 0.1em;
 }
 
+@media (prefers-contrast: more) {
+  .radar-console-frame,
+  .board,
+  .session-summary-panel,
+  .last-shot-panel,
+  .fleet-progress-panel,
+  .board-legend {
+    border-width: 2px;
+  }
+
+  .radar-console-mode,
+  .board-coordinate,
+  .fleet-ship-cards li {
+    color: var(--console-text);
+  }
+
+  .cell:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
 .challenge-panel {
   margin: 1rem 0 1.5rem;
   padding: 1rem;
@@ -420,6 +445,15 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+
   .board::before {
     animation: none;
     opacity: 0.18;
@@ -443,6 +477,14 @@ main {
   .radar-console-frame::before,
   .radar-console-frame::after {
     display: none;
+  }
+
+  .radar-console-frame,
+  .board,
+  .ship-silhouette,
+  .fleet-ship-cards li[data-state="sunk"] .ship-silhouette {
+    box-shadow: none;
+    filter: none;
   }
 
   .board::before {
