@@ -199,6 +199,7 @@ main {
 .fleet-ship-cards li[data-state="sunk"] {
   border-color: var(--console-sunk);
   color: var(--console-sunk);
+  animation: sunk-lock-on 1.2s ease-out 1;
 }
 
 .fleet-ship-cards li[data-state="sunk"] .ship-silhouette {
@@ -346,6 +347,11 @@ main {
     animation: none;
     opacity: 0.18;
   }
+
+  .cell[data-state="sunk"],
+  .fleet-ship-cards li[data-state="sunk"] {
+    animation: none;
+  }
 }
 
 @media (forced-colors: active) {
@@ -397,6 +403,19 @@ main {
   color: var(--board-cell-sunk-text);
   border: 2px solid var(--board-cell-sunk-text);
   background-image: repeating-linear-gradient(45deg, transparent 0 0.35rem, rgba(159, 18, 57, 0.14) 0.35rem 0.48rem), repeating-linear-gradient(-45deg, transparent 0 0.35rem, rgba(159, 18, 57, 0.14) 0.35rem 0.48rem);
+  animation: sunk-lock-on 1.2s ease-out 1;
+}
+
+@keyframes sunk-lock-on {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 154, 0.8);
+  }
+  65% {
+    box-shadow: 0 0 0 0.45rem rgba(255, 107, 154, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 154, 0);
+  }
 }
 
 .cell[data-state="repeat"] {
