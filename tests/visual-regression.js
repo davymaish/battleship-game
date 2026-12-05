@@ -21,5 +21,6 @@ check("forced-colors removes decorative overlays", style.includes(".radar-consol
 check("responsive tactical safeguards remain present", style.includes("@media (max-width: 30rem)") && style.includes("@media (max-width: 22rem)") && style.includes(".fleet-ship-cards"));
 check("information panels use phosphor surfaces", style.includes(".results-panel") && style.includes(".challenge-history-panel") && style.includes("background: var(--console-surface)"));
 check("available grid cells use translucent phosphor styling", style.includes("--board-cell-available: rgba(") && style.includes("--board-cell-available-text: #d8ffe5") && style.includes("--board-cell-border: rgba("));
+check("terminal game-over cells stay on the radar surface", style.includes("--board-cell-terminal: rgba(") && style.includes("--board-cell-terminal-text: #d8ffe5") && style.includes('.cell[data-state="terminal"]'));
 
 console.log("\n" + checks.length + "/" + checks.length + " visual contract checks passed");

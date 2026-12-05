@@ -27,6 +27,9 @@
   --board-cell-repeat-text: #854d0e;
   --board-cell-blocked: #e5e7eb;
   --board-cell-blocked-text: #4b5563;
+  --board-cell-terminal: rgba(31, 51, 46, 0.86);
+  --board-cell-terminal-text: #d8ffe5;
+  --board-cell-terminal-border: rgba(140, 207, 165, 0.78);
   --board-surface: #081827;
   --board-surface-border: #1c5267;
   --board-surface-grid: rgba(117, 220, 202, 0.2);
@@ -604,11 +607,16 @@ main {
   border-style: dashed;
 }
 
-.cell[data-state="blocked"],
-.cell[data-state="terminal"] {
+.cell[data-state="blocked"] {
   background: var(--board-cell-blocked);
   color: var(--board-cell-blocked-text);
   border: 2px dashed var(--board-cell-blocked-text);
+}
+
+.cell[data-state="terminal"] {
+  background: var(--board-cell-terminal);
+  color: var(--board-cell-terminal-text);
+  border: 2px dashed var(--board-cell-terminal-border);
 }
 
 .cell-marker {
