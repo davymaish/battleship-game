@@ -849,6 +849,39 @@ main {
   flex-wrap: wrap;
 }
 
+/* Keep all V2 information panels on the radar-console surface. */
+.results-panel,
+.achievements-panel,
+.personal-bests-panel,
+.win-streaks-panel,
+.daily-summary-panel,
+.session-transfer-panel,
+.challenge-history-panel {
+  border-color: var(--console-border);
+  background: var(--console-surface);
+  color: var(--console-text);
+}
+
+.achievements-list li[data-status="locked"] {
+  color: var(--console-muted);
+}
+
+.achievements-list li[data-status="unlocked"] {
+  color: var(--console-border-bright);
+}
+
+.result-share-button {
+  border-color: var(--console-border);
+  background: var(--console-surface-raised);
+  color: var(--console-text);
+}
+
+.result-share-button:hover:not(:disabled),
+.result-share-button:focus-visible {
+  border-color: var(--console-border-bright);
+  background: var(--console-surface);
+}
+
 /* Responsive refinement */
 @media (min-width: 48rem) {
   main {
