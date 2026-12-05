@@ -9,8 +9,9 @@
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "verify:v1": "node tests/run-tests.js",
+    "verify:visual": "node tests/visual-regression.js",
     "verify:v2": "pnpm typecheck && pnpm test && pnpm build",
-    "release:verify": "pnpm verify:v2 && pnpm verify:v1"
+    "release:verify": "pnpm verify:v2 && pnpm verify:visual && pnpm verify:v1"
   },
   "devDependencies": {
     "typescript": "^5.7.3",
