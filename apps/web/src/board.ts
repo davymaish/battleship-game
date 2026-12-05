@@ -17,6 +17,10 @@ export function renderBoard(
   board.setAttribute("aria-describedby", BOARD_INSTRUCTIONS_ID);
   board.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight");
   board.title = "Use arrow keys to move between cells, then press Enter to fire.";
+  const cosmos = document.createElement("div");
+  cosmos.className = "board-cosmos";
+  cosmos.setAttribute("aria-hidden", "true");
+  board.appendChild(cosmos);
   const shotStates = boardShotStates(session);
   const boardSize = session.game.config.boardSize;
   const addLabel = (className: string, text: string): void => {
