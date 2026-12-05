@@ -19,5 +19,6 @@ check("console and board paint surfaces are contained", style.includes("contain:
 check("radar sweep keeps a reduced-motion fallback", style.includes("@media (prefers-reduced-motion: reduce)") && style.includes(".board::before") && style.includes("will-change: auto"));
 check("forced-colors removes decorative overlays", style.includes(".radar-console-frame::before") && style.includes(".radar-console-frame::after") && style.includes("display: none"));
 check("responsive tactical safeguards remain present", style.includes("@media (max-width: 30rem)") && style.includes("@media (max-width: 22rem)") && style.includes(".fleet-ship-cards"));
+check("information panels use phosphor surfaces", style.includes(".results-panel") && style.includes(".challenge-history-panel") && style.includes("background: var(--console-surface)"));
 
 console.log("\n" + checks.length + "/" + checks.length + " visual contract checks passed");
