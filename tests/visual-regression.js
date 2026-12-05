@@ -24,5 +24,6 @@ check("information panels use phosphor surfaces", style.includes(".results-panel
 check("available grid cells are transparent with phosphor borders", style.includes("--board-cell-available: transparent") && style.includes("--board-cell-available-text: #d8ffe5") && style.includes("--board-cell-border: rgba("));
 check("terminal game-over cells reveal the radar surface", style.includes("--board-cell-terminal: transparent") && style.includes("--board-cell-terminal-text: #d8ffe5") && style.includes('.cell[data-state="terminal"]'));
 check("cosmos layer adds stars and accessible meteor fallbacks", board.includes('className = "board-cosmos"') && board.includes('setAttribute("aria-hidden", "true")') && style.includes(".board-cosmos::before") && style.includes("@keyframes meteor-flight"));
+check("mobile layout prioritizes tactical display before results", style.includes(".radar-console-frame {\n    order: 2;") && style.includes(".results-panel {\n    order: 3;"));
 
 console.log("\n" + checks.length + "/" + checks.length + " visual contract checks passed");
