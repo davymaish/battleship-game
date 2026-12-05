@@ -14,7 +14,7 @@
   --console-hit: #ff8c69;
   --console-miss: #65d9ff;
   --console-sunk: #ff6b9a;
-  --board-cell-available: rgba(9, 30, 24, 0.78);
+  --board-cell-available: transparent;
   --board-cell-available-text: #d8ffe5;
   --board-cell-border: rgba(85, 242, 155, 0.7);
   --board-cell-hit: #ffe2d8;
@@ -27,7 +27,7 @@
   --board-cell-repeat-text: #854d0e;
   --board-cell-blocked: #e5e7eb;
   --board-cell-blocked-text: #4b5563;
-  --board-cell-terminal: rgba(31, 51, 46, 0.86);
+  --board-cell-terminal: transparent;
   --board-cell-terminal-text: #d8ffe5;
   --board-cell-terminal-border: rgba(140, 207, 165, 0.78);
   --board-surface: #081827;
@@ -536,7 +536,6 @@ main {
   color: var(--board-cell-available-text);
   cursor: pointer;
   font-size: 1.25rem;
-  box-shadow: inset 0 0 0 1px rgba(117, 220, 202, 0.08);
 }
 
 .cell[data-state="hit"] {
@@ -635,7 +634,7 @@ main {
 }
 
 .cell:hover:not(:disabled) {
-  background: rgba(22, 66, 48, 0.88);
+  background: transparent;
   border-color: var(--console-border-bright);
 }
 
