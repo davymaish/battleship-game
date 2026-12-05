@@ -429,7 +429,7 @@ main {
 .board-cosmos {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   overflow: hidden;
   background-image:
     radial-gradient(circle at 12% 18%, rgba(216, 255, 229, 0.8) 0 0.06rem, transparent 0.1rem),
@@ -443,8 +443,8 @@ main {
 .board-cosmos::before,
 .board-cosmos::after {
   position: absolute;
-  width: 4.5rem;
-  height: 0.12rem;
+  width: 5.5rem;
+  height: 0.15rem;
   border-radius: 999px;
   background: linear-gradient(90deg, transparent, rgba(101, 217, 255, 0.78), transparent);
   box-shadow: 0 0 0.45rem rgba(101, 217, 255, 0.65);
@@ -457,31 +457,31 @@ main {
 .board-cosmos::before {
   top: 18%;
   left: -12%;
-  animation: meteor-flight 12s linear infinite 2s;
+  animation: meteor-flight 9s linear infinite 1s;
 }
 
 .board-cosmos::after {
   top: 64%;
   left: -18%;
-  width: 3.5rem;
+  width: 4.25rem;
   background: linear-gradient(90deg, transparent, rgba(255, 207, 102, 0.72), transparent);
   box-shadow: 0 0 0.45rem rgba(255, 207, 102, 0.58);
-  animation: meteor-flight 17s linear infinite 7s;
+  animation: meteor-flight 13s linear infinite 4s;
 }
 
 @keyframes meteor-flight {
   0%,
-  72% {
+  60% {
     opacity: 0;
     transform: translate(-20%, -20%) rotate(24deg);
   }
-  76% {
-    opacity: 0.8;
+  65% {
+    opacity: 0.95;
   }
-  88%,
+  80%,
   100% {
     opacity: 0;
-    transform: translate(440%, 250%) rotate(24deg);
+    transform: translate(560%, 300%) rotate(24deg);
   }
 }
 
@@ -987,7 +987,26 @@ main {
 
 @media (max-width: 30rem) {
   main {
+    display: flex;
+    flex-direction: column;
     padding: 1rem 0.65rem;
+  }
+
+  .radar-console-frame {
+    order: 2;
+  }
+
+  .results-panel {
+    order: 3;
+  }
+
+  .personal-bests-panel,
+  .win-streaks-panel,
+  .daily-summary-panel,
+  .session-transfer-panel,
+  .challenge-history-panel,
+  .achievements-panel {
+    order: 4;
   }
 
   .challenge-panel,
