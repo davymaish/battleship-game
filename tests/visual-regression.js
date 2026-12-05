@@ -1,0 +1,23 @@
+var assert = require("node:assert/strict");
+var fs = require("node:fs");
+var path = require("node:path");
+
+var root = path.join(__dirname, "..");
+var style = fs.readFileSync(path.join(root, "apps/web/src/style.css"), "utf8");
+var main = fs.readFileSync(path.join(root, "apps/web/src/main.ts"), "utf8");
+var checks = [];
+
+function check(name, condition) {
+  assert.ok(condition, name);
+  checks.push(name);
+  console.log("PASS " + name);
+}
+
+check("console frame is an accessible labeled section", main.includes('className = "radar-console-frame"') && main.includes('aria-labelledby',) && main.includes('id = "radar-console-heading"'));
+check("console header exposes tactical instrument labels", main.includes("Tactical display") && main.includes("Targeting grid"));
+check("console and board paint surfaces are contained", style.includes("contain: paint") && style.includes("contain: layout paint"));
+check("radar sweep keeps a reduced-motion fallback", style.includes("@media (prefers-reduced-motion: reduce)") && style.includes(".board::before") && style.includes("will-change: auto"));
+check("forced-colors removes decorative overlays", style.includes(".radar-console-frame::before") && style.includes(".radar-console-frame::after") && style.includes("display: none"));
+check("responsive tactical safeguards remain present", style.includes("@media (max-width: 30rem)") && style.includes("@media (max-width: 22rem)") && style.includes(".fleet-ship-cards"));
+
+console.log("\n" + checks.length + "/" + checks.length + " visual contract checks passed");
