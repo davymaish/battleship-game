@@ -457,7 +457,7 @@ main {
 .board-cosmos::before {
   top: 18%;
   left: -12%;
-  animation: meteor-flight 9s linear infinite 1s;
+  animation: meteor-flight 7s linear infinite 1s;
 }
 
 .board-cosmos::after {
@@ -466,19 +466,18 @@ main {
   width: 4.25rem;
   background: linear-gradient(90deg, transparent, rgba(255, 207, 102, 0.72), transparent);
   box-shadow: 0 0 0.45rem rgba(255, 207, 102, 0.58);
-  animation: meteor-flight 13s linear infinite 4s;
+  animation: meteor-flight 10s linear infinite 4s;
 }
 
 @keyframes meteor-flight {
-  0%,
-  60% {
+  0% {
     opacity: 0;
     transform: translate(-20%, -20%) rotate(24deg);
   }
-  65% {
+  12%,
+  82% {
     opacity: 0.95;
   }
-  80%,
   100% {
     opacity: 0;
     transform: translate(560%, 300%) rotate(24deg);
