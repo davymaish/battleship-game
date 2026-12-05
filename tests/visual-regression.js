@@ -5,6 +5,7 @@ var path = require("node:path");
 var root = path.join(__dirname, "..");
 var style = fs.readFileSync(path.join(root, "apps/web/src/style.css"), "utf8");
 var main = fs.readFileSync(path.join(root, "apps/web/src/main.ts"), "utf8");
+var board = fs.readFileSync(path.join(root, "apps/web/src/board.ts"), "utf8");
 var checks = [];
 
 function check(name, condition) {
@@ -22,5 +23,6 @@ check("responsive tactical safeguards remain present", style.includes("@media (m
 check("information panels use phosphor surfaces", style.includes(".results-panel") && style.includes(".challenge-history-panel") && style.includes("background: var(--console-surface)"));
 check("available grid cells are transparent with phosphor borders", style.includes("--board-cell-available: transparent") && style.includes("--board-cell-available-text: #d8ffe5") && style.includes("--board-cell-border: rgba("));
 check("terminal game-over cells reveal the radar surface", style.includes("--board-cell-terminal: transparent") && style.includes("--board-cell-terminal-text: #d8ffe5") && style.includes('.cell[data-state="terminal"]'));
+check("cosmos layer adds stars and accessible meteor fallbacks", board.includes('className = "board-cosmos"') && board.includes('setAttribute("aria-hidden", "true")') && style.includes(".board-cosmos::before") && style.includes("@keyframes meteor-flight"));
 
 console.log("\n" + checks.length + "/" + checks.length + " visual contract checks passed");
